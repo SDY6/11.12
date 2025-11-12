@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNA复制基本机制 - PPT与下载</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 100% 100%;
+            transform: rotate(15deg);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .ppt-viewer {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .slide {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3498db, #2c3e50);
+        }
+        
+        .slide-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .slide-content {
+            font-size: 1rem;
+            color: #34495e;
+        }
+        
+        .slide-content ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        
+        .slide-content li {
+            margin-bottom: 8px;
+        }
+        
+        .controls {
+            flex: 0 0 300px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .download-section {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .download-btn:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+        }
+        
+        .features {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .features h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .features ul {
+            list-style-type: none;
+        }
+        
+        .features li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+        
+        .features li::before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .ppt-viewer {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        .dna-icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 L60,30 L50,50 L40,30 Z" fill="white"/><path d="M50,90 L60,70 L50,50 L40,70 Z" fill="white"/><path d="M30,40 L50,50 L70,40" stroke="white" stroke-width="5" fill="none"/><path d="M30,60 L50,50 L70,60" stroke="white" stroke-width="5" fill="none"/></svg>');
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="dna-icon"></span>DNA复制的基本机制</h1>
+            <p class="subtitle">分子生物学课程讲解 - 完整PPT与PDF下载</p>
+        </header>
+        
+        <div class="content">
+            <div class="ppt-viewer">
+                <div class="slide">
+                    <h2 class="slide-title">封面</h2>
+                    <div class="slide-content">
+                        <p><strong>DNA复制的基本机制</strong></p>
+                        <p>分子生物学课程讲解</p>
+                        <p>姓名：XXX</p>
+                        <p>学号：XXX</p>
+                        <p>日期：2025年11月</p>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">目录</h2>
+                    <div class="slide-content">
+                        <ol>
+                            <li>DNA复制概述</li>
+                            <li>复制的起始</li>
+                            <li>复制叉的形成</li>
+                            <li>主要参与酶与蛋白因子</li>
+                            <li>前导链与滞后链合成</li>
+                            <li>冈崎片段与RNA引物</li>
+                            <li>复制的终止与保真性</li>
+                            <li>总结</li>
+                            <li>参考文献</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">DNA复制概述</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li><strong>定义</strong>：以亲代DNA为模板合成子代DNA的过程</li>
+                            <li><strong>意义</strong>：保证遗传信息的连续性和稳定性</li>
+                            <li><strong>方式</strong>：半保留复制</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">复制的起始</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li><strong>复制原点（oriC）</strong>：复制的起始位置</li>
+                            <li><strong>DnaA蛋白</strong>识别并结合oriC，引发DNA解旋</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">复制叉的形成</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li><strong>解旋酶（Helicase）</strong>解开双螺旋，形成复制叉</li>
+                            <li><strong>单链结合蛋白（SSB）</strong>结合单链DNA，防止重新配对</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">主要参与酶与蛋白因子</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li><strong>DNA聚合酶III</strong>：负责DNA链的延伸</li>
+                            <li><strong>DNA聚合酶I</strong>：去除RNA引物并填补缺口</li>
+                            <li><strong>引物酶（Primase）</strong>：合成RNA引物</li>
+                            <li><strong>DNA连接酶</strong>：连接冈崎片段</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">前导链与滞后链合成</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li><strong>前导链</strong>：按5'→3'方向连续合成</li>
+                            <li><strong>滞后链</strong>：以不连续方式合成，形成冈崎片段</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">冈崎片段与RNA引物</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li><strong>冈崎片段</strong>：滞后链上不连续合成的小片段DNA</li>
+                            <li><strong>RNA引物的作用</strong>：为DNA聚合酶提供3'-OH起始末端</li>
+                            <li>RNA引物由引物酶合成，后续被替换为DNA</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">复制的终止与保真性</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li><strong>终止区域</strong>：特定DNA序列，复制叉在此相遇并解体</li>
+                            <li><strong>DNA聚合酶的校对功能</strong>：3'→5'外切酶活性</li>
+                            <li><strong>错配修复系统</strong>确保复制准确性</li>
+                            <li><strong>错误率</strong>：约10⁻⁹ ~ 10⁻¹⁰</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">总结</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li>DNA复制是半保留复制，涉及多个酶和蛋白协同作用</li>
+                            <li>过程包括起始、延伸和终止</li>
+                            <li>前导链连续合成，滞后链以冈崎片段方式合成</li>
+                            <li>高保真机制确保遗传信息准确传递</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="slide">
+                    <h2 class="slide-title">参考文献</h2>
+                    <div class="slide-content">
+                        <ul>
+                            <li>《分子生物学》教材，XXX出版社，第X版</li>
+                            <li>Alberts B, et al. Molecular Biology of the Cell. 6th Edition.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="download-section">
+                    <h3>下载完整PPT资料</h3>
+                    <p>点击下方按钮下载完整的DNA复制PPT PDF文件</p>
+                    <button class="download-btn" onclick="downloadPDF()">下载PDF文件</button>
+                </div>
+                
+                <div class="features">
+                    <h3>PPT内容特点</h3>
+                    <ul>
+                        <li>完整涵盖DNA复制全过程</li>
+                        <li>专业准确的分子生物学内容</li>
+                        <li>清晰的知识点结构</li>
+                        <li>适合教学与自学使用</li>
+                        <li>包含详细的酶与蛋白因子说明</li>
+                        <li>重点突出复制保真性机制</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>分子生物学课程资料 &copy; 2025 - 仅供教学使用</p>
+        </footer>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            // 创建PDF下载功能
+            const link = document.createElement('a');
+            link.href = 'DNA_replication_lecture.pdf';
+            link.download = 'DNA复制基本机制_分子生物学讲义.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // 显示提示信息
+            alert('PDF下载已开始！如果下载没有自动开始，请检查浏览器设置。\n\n注意：这是一个演示功能，实际环境中需要真实的PDF文件。');
+        }
+    </script>
+</body>
+</html>
